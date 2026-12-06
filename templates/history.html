@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}History - File Encryption Tool{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <h2 class="mb-0">Activity History</h2>
+  <form method="get" class="d-flex gap-2">
+    <select name="action" class="form-select form-select-sm">
+      <option value="">All actions</option>
+      {% for a in ['encrypt','decrypt','download','delete','blocked'] %}<option value="{{ a }}" {% if action == a %}selected{% endif %}>{{ a }}</option>{% endfor %}
+    </select>
+    <select name="status" class="form-select form-select-sm">
+      <option value="">All status</option>
+      <option value="success" {% if status == 'success' %}selected{% endif %}>success</option>
+      <option value="failed" {% if status == 'failed' %}selected{% endif %}>failed</option>
+    </select>
+    <button class="btn btn-sm btn-dark">Filter</button>
+  </form>
+</div>
+<div class="card"><div class="table-responsive">
+  <table class="table table-striped align-middle mb-0">
+    <thead class="table-light"><tr><th>#</th><th>Action</th><th>File</th><th>Status</th><th>Message</th><th>IP</th><th>Time</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td><td>{{ r.action }}</td><td>{{ r.filename }}</td>
+        <td><span class="badge text-bg-{{ 'success' if r.status == 'success' else 'danger' }}">{{ r.status }}</span></td>
+        <td>{{ r.message or '' }}</td><td>{{ r.ip_address }}</td><td>{{ r.created_at }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="text-center text-muted py-4">No activity found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

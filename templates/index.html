@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - File Encryption Tool{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <h2 class="mb-0">Dashboard</h2>
+  <div>
+    <a href="{{ url_for('encrypt') }}" class="btn btn-primary"><i class="bi bi-lock"></i> Encrypt a file</a>
+    <a href="{{ url_for('decrypt') }}" class="btn btn-success"><i class="bi bi-unlock"></i> Decrypt a file</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card stat-card border-primary"><div class="card-body">
+    <div class="text-muted small">Encrypted files</div><div class="display-6">{{ stats.encrypted_files }}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat-card border-success"><div class="card-body">
+    <div class="text-muted small">Decrypted files</div><div class="display-6">{{ stats.decrypted_files }}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat-card border-info"><div class="card-body">
+    <div class="text-muted small">Total activities</div><div class="display-6">{{ stats.total_activity }}</div></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat-card border-danger"><div class="card-body">
+    <div class="text-muted small">Failed attempts</div><div class="display-6">{{ stats.failed }}</div></div></div></div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header fw-semibold">File Management</div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light"><tr><th>#</th><th>File name</th><th>Type</th><th>Size</th><th>Date</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+      {% for f in files %}
+        <tr {% if request.args.get('new')|int == f.id %}class="table-success"{% endif %}>
+          <td>{{ f.id }}</td>
+          <td>{{ f.original_name }}{% if f.kind == 'encrypted' %}<span class="text-muted">.enc</span>{% endif %}</td>
+          <td><span class="badge text-bg-{{ 'primary' if f.kind == 'encrypted' else 'success' }}">{{ f.kind }}</span></td>
+          <td>{{ f.size|filesize }}</td>
+          <td>{{ f.created_at }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('download', file_id=f.id) }}"><i class="bi bi-download"></i> Download</a>
+            <form method="post" action="{{ url_for('delete', file_id=f.id) }}" class="d-inline" data-confirm="Delete this file permanently?">
+              <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+              <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">No files yet. Start by encrypting one.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between"><span class="fw-semibold">Recent Activity</span>
+    <a href="{{ url_for('history') }}" class="small">View all</a></div>
+  <ul class="list-group list-group-flush">
+    {% for a in recent %}
+      <li class="list-group-item d-flex justify-content-between">
+        <span><span class="badge text-bg-{{ 'success' if a.status == 'success' else 'danger' }}">{{ a.status }}</span>
+          <strong>{{ a.action }}</strong> &ndash; {{ a.filename }}</span>
+        <span class="text-muted small">{{ a.created_at }}</span>
+      </li>
+    {% else %}
+      <li class="list-group-item text-muted">No activity yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

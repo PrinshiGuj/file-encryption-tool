@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Encrypt - File Encryption Tool{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-7">
+<div class="card shadow-sm">
+  <div class="card-header bg-primary text-white"><i class="bi bi-lock"></i> Encrypt a File</div>
+  <div class="card-body">
+    <form method="post" enctype="multipart/form-data" id="encrypt-form" novalidate>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        <label class="form-label">Select file (max 50 MB)</label>
+        <input type="file" name="file" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <div class="input-group">
+          <input type="password" name="password" id="password" class="form-control" minlength="{{ min_len }}" required autocomplete="new-password">
+          <button type="button" class="btn btn-outline-secondary" data-toggle-password="#password"><i class="bi bi-eye"></i></button>
+          <button type="button" class="btn btn-outline-primary" id="generate-btn">Generate</button>
+        </div>
+        <div class="progress mt-2" style="height:6px"><div id="strength-bar" class="progress-bar" style="width:0"></div></div>
+        <div class="form-text" id="strength-text">Use at least {{ min_len }} characters.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Confirm password</label>
+        <input type="password" name="confirm_password" id="confirm_password" class="form-control" required autocomplete="new-password">
+        <div class="invalid-feedback">Passwords do not match.</div>
+      </div>
+      <div class="alert alert-warning small"><i class="bi bi-exclamation-triangle"></i>
+        Your password is <strong>never stored</strong>. If you forget it, the file cannot be recovered.</div>
+      <button class="btn btn-primary w-100">Encrypt File</button>
+    </form>
+  </div>
+</div>
+</div></div>
+{% endblock %}
