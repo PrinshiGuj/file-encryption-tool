@@ -1,5 +1,7 @@
 # File Encryption & Decryption Tool
 
+![CI](https://github.com/PrinshiGuj/file-encryption-tool/actions/workflows/ci.yml/badge.svg)
+
 A web app to encrypt and decrypt files with a password, built with **Flask, SQLite, Bootstrap 5** and
 **AES-256-GCM**. Passwords and keys are never stored - only file metadata and an activity log.
 
@@ -88,7 +90,19 @@ tests on Python 3.10, 3.11 and 3.12 for every push.
   (e.g. gunicorn) for deployment.
 - Stored decrypted files are plaintext on disk until deleted.
 
+## Screenshots
 
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Encrypt a file
+![Encrypt](screenshots/encrypt.png)
+
+### Decrypt a file
+![Decrypt](screenshots/decrypt.png)
+
+### Activity history
+![History](screenshots/history.png)
 
 ## Project structure
 ```
@@ -104,6 +118,3 @@ Silver Oak University
 
 ## License
 MIT
-#   f i l e - e n c r y p t i o n - t o o l 
- 
- 
