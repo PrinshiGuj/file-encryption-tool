@@ -93,7 +93,11 @@ Add your screenshots in a `screenshots/` folder and link them here:
 
 | Dashboard | Encrypt | Decrypt | History |
 |---|---|---|---|
-| `screenshots/dashboard.png` | `screenshots/encrypt.png` | `screenshots/decrypt.png` | `screenshots/history.png` |
+| `<img width="1331" height="598" alt="dashbord " src="https://github.com/user-attachments/assets/89577f71-fe60-48f5-af52-69ef26c9bd2b" />
+` | `<img width="1228" height="585" alt="encryption" src="https://github.com/user-attachments/assets/032961aa-50ee-4fe7-9a5f-3617941832f7" />
+` | `<img width="1250" height="591" alt="decryption" src="https://github.com/user-attachments/assets/3e4a1eb6-2daa-432b-a24c-538af377fac5" />
+` | `<img width="1216" height="601" alt="history" src="https://github.com/user-attachments/assets/e029d394-5898-4d7b-9302-d2ab0929aa77" />
+` |
 
 ## Project structure
 ```
@@ -104,7 +108,8 @@ uploads/  encrypted_files/  decrypted_files/  instance/
 ```
 
 ## Author
-Prins Gajera 
+Prins Gajera - Cyber Security & Digital Forensics 
+Silver Oak University
 
 ## License
 MIT
