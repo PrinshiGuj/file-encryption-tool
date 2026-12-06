@@ -1,7 +1,5 @@
 # File Encryption & Decryption Tool
 
-![CI](https://github.com/PrinshiGuj/file-encryption-tool/actions/workflows/ci.yml/badge.svg)
-
 A web app to encrypt and decrypt files with a password, built with **Flask, SQLite, Bootstrap 5** and
 **AES-256-GCM**. Passwords and keys are never stored - only file metadata and an activity log.
 
