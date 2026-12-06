@@ -88,23 +88,7 @@ tests on Python 3.10, 3.11 and 3.12 for every push.
   (e.g. gunicorn) for deployment.
 - Stored decrypted files are plaintext on disk until deleted.
 
-## Screenshots
-Add your screenshots in a `screenshots/` folder and link them here:
 
-| Dashboard |
-| `<img width="1331" height="598" alt="dashbord " src="https://github.com/user-attachments/assets/89577f71-fe60-48f5-af52-69ef26c9bd2b" />
-`|
-|Encrypt |
-|`<img width="1228" height="585" alt="encryption" src="https://github.com/user-attachments/assets/032961aa-50ee-4fe7-9a5f-3617941832f7" />
-` |
-
-| Decrypt | 
-|`<img width="1250" height="591" alt="decryption" src="https://github.com/user-attachments/assets/3e4a1eb6-2daa-432b-a24c-538af377fac5" />
-` |
-
-| History |
-|`<img width="1216" height="601" alt="history" src="https://github.com/user-attachments/assets/e029d394-5898-4d7b-9302-d2ab0929aa77" />
-` |
 
 ## Project structure
 ```
